@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Keep the local database out of version control.
+data/
