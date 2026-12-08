@@ -35,9 +35,9 @@ public class StudentProfileForm extends StudentDetailsForm {
     }
 
     public String getFullName() { return fullName; }
-    public void setFullName(String fullName) { this.fullName = fullName == null ? null : fullName.strip(); }
+    public void setFullName(String fullName) { this.fullName = fullName == null ? null : fullName.trim(); }
     public String getContactEmail() { return contactEmail; }
-    public void setContactEmail(String email) { this.contactEmail = email == null ? null : email.strip(); }
+    public void setContactEmail(String email) { this.contactEmail = email == null ? null : email.trim(); }
     public MultipartFile getCv() { return cv; }
     public void setCv(MultipartFile cv) { this.cv = cv; }
 }

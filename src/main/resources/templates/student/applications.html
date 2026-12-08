@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My applications - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>My applications</h1>
+    <p>Here are the internships you have applied to on ÉireLaunch.</p>
+    <p>Recruiters can see your latest saved profile and CV. <a th:href="@{/student/profile}">Edit my profile</a>.</p>
+    <p th:if="${#lists.isEmpty(applications)}">You have not applied to any internships yet.</p>
+    <article class="listing" th:each="entry : ${applications}">
+        <h2><a th:href="@{/internships/{id}(id=${entry.internshipId})}" th:text="${entry.title}">Role</a></h2>
+        <p class="company" th:text="${entry.company}">Company</p>
+        <p>Submitted: <span th:text="${#temporals.format(entry.appliedAt, 'd MMM yyyy HH:mm', 'Europe/Dublin')}">Date</span> (Ireland time)</p>
+        <p th:if="${entry.closed}">This posting is now closed. Your application is still saved.</p>
+    </article>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

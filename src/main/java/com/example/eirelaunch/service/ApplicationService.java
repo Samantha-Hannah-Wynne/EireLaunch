@@ -62,7 +62,7 @@ public class ApplicationService {
             throw new ApplicationActionException("Complete your student profile and upload a CV before applying.");
         }
 
-        // Store the relationship, not a copy: recruiters see the student's latest details and CV.
+        // Link the student and internship so recruiters always see the latest profile and CV
         JobApplication application = applications.save(new JobApplication(student, internship));
         log.info("Student {} submitted application {} for posting {}", student.getId(), application.getId(), internshipId);
     }

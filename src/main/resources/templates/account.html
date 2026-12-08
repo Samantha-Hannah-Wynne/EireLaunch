@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>My account</h1>
+    <dl class="account-details">
+        <dt>Name</dt>
+        <dd th:text="${fullName}">Name</dd>
+        <dt>Login email</dt>
+        <dd th:text="${email}">Email</dd>
+        <dt>Account type</dt>
+        <dd th:text="${accountRole}">Account type</dd>
+    </dl>
+    <section class="listing" th:if="${recruiterSignedIn}">
+        <h2>Recruiter tools</h2>
+        <p>Create internships and manage the postings that belong to your account.</p>
+        <p><a class="button" th:href="@{/recruiter/postings}">Manage my postings</a></p>
+    </section>
+    <section class="listing" th:if="${lecturerSignedIn}">
+        <h2>Lecturer tools</h2>
+        <div class="notice" role="status" th:if="${pendingReviewCount != null and pendingReviewCount > 0}">
+            <p><strong th:text="${'You have ' + pendingReviewCount + (pendingReviewCount == 1 ? ' student review request waiting.' : ' student review requests waiting.')}">Pending requests</strong></p>
+        </div>
+        <p>Students can send you academic review requests using your verified college email address.</p>
+        <p><a class="button" th:href="@{/lecturer/reviews}">View review requests</a></p>
+    </section>
+    <section class="listing" th:if="${studentSignedIn}">
+        <h2>Student tools</h2>
+        <p>Your saved profile, CV and verified professor reviews are shared when you apply to recruiter postings.</p>
+        <div class="actions">
+            <a class="button" th:href="@{/internships}">Browse internships</a>
+            <a th:href="@{/student/profile}">Edit profile / CV</a>
+            <a th:href="@{/student/applications}">View my applications</a>
+            <a th:href="@{/student/reviews}">Request professor reviews</a>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

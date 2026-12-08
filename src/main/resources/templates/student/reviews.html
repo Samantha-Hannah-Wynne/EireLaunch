@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Professor reviews - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>Professor reviews</h1>
+    <p>Request star ratings and short academic reviews from your college lecturers. Completed reviews and your overall star rating appear automatically when hiring managers view your internship applications.</p>
+
+    <section class="notice" role="status" th:if="${requestSent}">
+        <h2>Request sent</h2>
+        <p>Your review request is now waiting on your lecturer's account.</p>
+    </section>
+
+    <section class="listing">
+        <h2>Overall academic rating</h2>
+        <p th:if="${averageRating != null}">
+            <span class="star-rating" th:text="${'★ ' + averageRating + ' / 5'}">★ 4.5 / 5</span>
+        </p>
+        <p class="field-help" th:if="${averageRating == null}">
+            No completed professor reviews yet. Request a review below from a lecturer who has an ÉireLaunch account.
+        </p>
+    </section>
+
+    <section aria-labelledby="request-heading">
+        <h2 id="request-heading">Request a review from a lecturer</h2>
+        <form class="registration-form" method="post" th:action="@{/student/reviews}">
+            <div class="form-field">
+                <label for="lecturerEmail">Lecturer's college email address</label>
+                <input id="lecturerEmail" name="lecturerEmail" type="email" th:value="${lecturerEmail}"
+                       maxlength="254" required placeholder="lecturer@tcd.ie"
+                       aria-describedby="lecturer-email-help lecturer-email-error"
+                       th:attr="aria-invalid=${emailError != null}">
+                <p id="lecturer-email-help" class="field-help">
+                    Enter the university or college email address your lecturer used to create their account.
+                </p>
+                <div id="lecturer-email-error">
+                    <p class="field-error" role="alert" th:if="${emailError != null}" th:text="${emailError}"></p>
+                </div>
+            </div>
+            <button class="button" type="submit">Send request</button>
+        </form>
+    </section>
+
+    <section aria-labelledby="my-reviews-heading">
+        <h2 id="my-reviews-heading">My requests and reviews</h2>
+        <p th:if="${#lists.isEmpty(reviews)}">You have not requested any professor reviews yet.</p>
+
+        <article class="listing" th:each="review : ${reviews}">
+            <h2>
+                <span th:text="${review.lecturerName}">Lecturer Name</span>
+                <span th:if="${review.completed}">
+                    - <span class="star-rating" th:text="${review.stars + ' (' + review.rating + '/5)'}">★★★★★ (5/5)</span>
+                </span>
+            </h2>
+            <p class="field-help">
+                Lecturer email: <span th:text="${review.lecturerEmail}">lecturer@college.ie</span>
+                · Requested <span th:text="${#temporals.format(review.requestedAt, 'd MMM yyyy', 'Europe/Dublin')}">Date</span>
+            </p>
+            <p class="field-help" th:unless="${review.completed}">Status: Waiting for lecturer response.</p>
+            <div th:if="${review.completed}">
+                <p class="description" th:text="${review.comment}">Review text</p>
+                <p class="field-help">
+                    Reviewed <span th:text="${#temporals.format(review.reviewedAt, 'd MMM yyyy', 'Europe/Dublin')}">Date</span>
+                </p>
+            </div>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

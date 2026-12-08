@@ -17,7 +17,7 @@ public class StudentProfile {
     @Id
     private Long id;
 
-    // Sharing the account ID gives each student one matching profile row.
+    // Shares the same primary key as the student's AppUser row
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId
     @JoinColumn(name = "user_id")
@@ -42,7 +42,7 @@ public class StudentProfile {
     @Column(length = 500)
     private String portfolioUrl;
 
-    // Keep the PDF inside the database rather than in a public/static folder.
+    // Store PDF bytes in the database so CVs aren't publicly accessible via static URLs
     @Lob
     @Basic(fetch = FetchType.LAZY)
     @Column(name = "cv_content", nullable = false)

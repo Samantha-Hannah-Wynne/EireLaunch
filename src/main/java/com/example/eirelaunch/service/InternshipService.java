@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// Handles both public internship browsing and recruiter posting management.
 @Service
 @Transactional
 public class InternshipService {
@@ -126,6 +125,7 @@ public class InternshipService {
 
     public void deletePosting(Long id) {
         Internship internship = ownedPosting(id);
+        // Prevent deleting postings that already have student applications
         if (applicationRepository.existsByInternshipId(id)) {
             throw new ApplicationActionException(
                     "This posting has applications and cannot be deleted. Close it instead to keep the application history.");
@@ -146,7 +146,7 @@ public class InternshipService {
         AppUser recruiter = currentRecruiter();
         Internship internship = internshipRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Posting not found."));
-        // A recruiter role alone is not enough: the posting must belong to this account.
+        // Make sure this posting belongs to the logged-in recruiter
         if (internship.getRecruiter() == null
                 || !internship.getRecruiter().getId().equals(recruiter.getId())) {
             throw new AccessDeniedException("You can only manage your own postings.");

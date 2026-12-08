@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Application - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <p><a th:href="@{/recruiter/postings/{id}/applicants(id=${jobApplication.internshipId})}">Back to applicants</a></p>
+    <h1 th:text="${profile.fullName}">Applicant name</h1>
+    <p>Applied for <strong th:text="${jobApplication.title}">Role</strong>.</p>
+    <p class="field-help">These are the student's latest saved details and CV, not a copy from the application date.</p>
+    <dl class="account-details">
+        <dt>Contact email</dt>
+        <dd><a th:href="${'mailto:' + profile.contactEmail}" th:text="${profile.contactEmail}">Email</a></dd>
+        <dt>Phone</dt><dd th:text="${profile.phone}">Phone</dd>
+        <dt>City / county</dt><dd th:text="${profile.location}">Location</dd>
+        <dt>College / university</dt><dd th:text="${profile.college}">College</dd>
+        <dt>Course</dt><dd th:text="${profile.course}">Course</dd>
+        <dt>Expected graduation year</dt><dd th:text="${profile.graduationYear}">Year</dd>
+        <dt th:if="${!#strings.isEmpty(profile.linkedInUrl)}">LinkedIn</dt>
+        <dd th:if="${!#strings.isEmpty(profile.linkedInUrl)}"><a th:href="${profile.linkedInUrl}" rel="noreferrer" th:text="${profile.linkedInUrl}">LinkedIn</a></dd>
+        <dt th:if="${!#strings.isEmpty(profile.portfolioUrl)}">Portfolio</dt>
+        <dd th:if="${!#strings.isEmpty(profile.portfolioUrl)}"><a th:href="${profile.portfolioUrl}" rel="noreferrer" th:text="${profile.portfolioUrl}">Portfolio</a></dd>
+    </dl>
+    <p><a class="button" th:href="@{/recruiter/applications/{id}/cv(id=${jobApplication.id})}">Download latest CV</a></p>
+
+    <section aria-labelledby="academic-reviews-heading">
+        <h2 id="academic-reviews-heading">Academic rating and professor reviews</h2>
+        <p th:if="${jobApplication.averageRating != null}">
+            Overall academic rating:
+            <span class="star-rating" th:text="${'★ ' + jobApplication.averageRating + ' / 5'}">★ 4.5 / 5</span>
+            <span th:text="${'from ' + jobApplication.reviewCount + (jobApplication.reviewCount == 1 ? ' verified lecturer' : ' verified lecturers')}">from 2 verified lecturers</span>.
+        </p>
+        <p th:if="${#lists.isEmpty(reviews)}">No verified professor reviews have been submitted for this student yet.</p>
+
+        <article class="listing" th:each="review : ${reviews}">
+            <h2>
+                <span th:text="${review.lecturerName}">Professor Name</span>
+                - <span class="star-rating" th:text="${review.stars + ' (' + review.rating + '/5)'}">★★★★★ (5/5)</span>
+            </h2>
+            <p class="field-help">
+                Verified college email:
+                <a th:href="${'mailto:' + review.lecturerEmail}" th:text="${review.lecturerEmail}">lecturer@college.ie</a>
+                · Reviewed <span th:text="${#temporals.format(review.reviewedAt, 'd MMM yyyy', 'Europe/Dublin')}">Date</span>
+            </p>
+            <p class="description" th:text="${review.comment}">Professor review text</p>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

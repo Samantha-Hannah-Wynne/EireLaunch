@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
-// Each Internship object represents one row in the internship table.
 @Entity
 public class Internship {
 
@@ -32,7 +31,7 @@ public class Internship {
     @Column(nullable = false, length = 2000)
     private String description;
 
-    // Each internship posting belongs to the recruiter account that created it.
+    // Links the posting back to the recruiter who created it
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "recruiter_id")
     private AppUser recruiter;
@@ -43,7 +42,6 @@ public class Internship {
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean showRecruiter;
 
-    // JPA needs an empty constructor when loading records from the database.
     protected Internship() {
     }
 

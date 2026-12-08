@@ -35,7 +35,6 @@ class UserRepositoryTests {
                 "  Test Student  ", "  Student@Example.com  ",
                 TEST_PASSWORD_HASH, Role.STUDENT));
 
-        // Clear JPA's cached objects so the next lookup reads the database.
         entityManager.clear();
         AppUser loaded = userRepository.findById(saved.getId()).orElseThrow();
 

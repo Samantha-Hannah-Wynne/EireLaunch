@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Write student review - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <p><a th:href="@{/lecturer/reviews}">Back to review requests</a></p>
+    <h1 th:text="${'Write review for ' + reviewRequest.studentName}">Write review</h1>
+
+    <section class="listing" th:if="${studentProfile != null}">
+        <h2>Student details</h2>
+        <dl class="account-details">
+            <dt>College / university</dt>
+            <dd th:text="${studentProfile.college}">College</dd>
+            <dt>Course</dt>
+            <dd th:text="${studentProfile.course}">Course</dd>
+            <dt>Expected graduation year</dt>
+            <dd th:text="${studentProfile.graduationYear}">Year</dd>
+            <dt>Email</dt>
+            <dd th:text="${reviewRequest.studentEmail}">student@example.ie</dd>
+        </dl>
+    </section>
+
+    <form class="registration-form posting-form" method="post"
+          th:action="@{/lecturer/reviews/{id}(id=${reviewRequest.id})}"
+          th:object="${reviewForm}">
+        <p class="field-error" role="alert" th:if="${#fields.hasAnyErrors()}">
+            Please check the marked fields below.
+        </p>
+
+        <div class="form-field">
+            <label for="rating">Academic star rating</label>
+            <select id="rating" th:field="*{rating}" required aria-describedby="rating-error"
+                    th:attr="aria-invalid=${#fields.hasErrors('rating')}">
+                <option value="">Choose rating</option>
+                <option value="5">5 stars - Excellent</option>
+                <option value="4">4 stars - Very good</option>
+                <option value="3">3 stars - Good</option>
+                <option value="2">2 stars - Fair</option>
+                <option value="1">1 star - Needs improvement</option>
+            </select>
+            <div id="rating-error">
+                <p class="field-error" th:errors="*{rating}"></p>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label for="comment">Academic review (maximum 200 words)</label>
+            <textarea id="comment" rows="6" maxlength="2000" th:field="*{comment}" required
+                      aria-describedby="comment-help comment-error"
+                      th:attr="aria-invalid=${#fields.hasErrors('comment')}"></textarea>
+            <p id="comment-help" class="field-help">
+                Vouch for this student's coursework, reliability or academic performance in 200 words or fewer.
+            </p>
+            <div id="comment-error">
+                <p class="field-error" th:errors="*{comment}"></p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="button" type="submit">Submit review</button>
+            <a th:href="@{/lecturer/reviews}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

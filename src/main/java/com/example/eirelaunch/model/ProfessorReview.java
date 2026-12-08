@@ -12,7 +12,6 @@ import jakarta.persistence.UniqueConstraint;
 
 import java.time.Instant;
 
-// One row represents a student's review request to a lecturer, plus the rating once completed.
 @Entity
 @Table(name = "professor_reviews", uniqueConstraints =
         @UniqueConstraint(name = "one_review_per_lecturer", columnNames = {"student_id", "lecturer_id"}))
@@ -30,7 +29,7 @@ public class ProfessorReview {
     @JoinColumn(name = "lecturer_id", nullable = false)
     private AppUser lecturer;
 
-    // Null while waiting for the lecturer; 1 to 5 once submitted.
+    // Stays null until the lecturer submits the rating
     private Integer rating;
 
     @Column(length = 2000)
@@ -60,7 +59,7 @@ public class ProfessorReview {
         return rating != null;
     }
 
-    // Build a simple text star bar such as ★★★★☆ for HTML pages.
+    // Formats rating as filled/empty stars (e.g. ★★★★☆) for the templates
     public String getStars() {
         if (rating == null) {
             return "";
@@ -73,10 +72,10 @@ public class ProfessorReview {
     }
 
     public Long getId() { return id; }
-    public Long studentId() { return student.getId(); }
+    public AppUser getStudent() { return student; }
     public String getStudentName() { return student.getFullName(); }
     public String getStudentEmail() { return student.getEmail(); }
-    public Long lecturerId() { return lecturer.getId(); }
+    public AppUser getLecturer() { return lecturer; }
     public String getLecturerName() { return lecturer.getFullName(); }
     public String getLecturerEmail() { return lecturer.getEmail(); }
     public Integer getRating() { return rating; }

@@ -4,7 +4,6 @@ import com.example.eirelaunch.model.Internship;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-// There is no owner field here: ownership comes from the signed-in account.
 public class PostingForm {
 
     @NotBlank(message = "Enter an internship title.")
@@ -46,7 +45,7 @@ public class PostingForm {
     }
 
     public void setTitle(String title) {
-        this.title = title == null ? null : title.strip();
+        this.title = title == null ? null : title.trim();
     }
 
     public String getCompany() {
@@ -54,7 +53,7 @@ public class PostingForm {
     }
 
     public void setCompany(String company) {
-        this.company = company == null ? null : company.strip();
+        this.company = company == null ? null : company.trim();
     }
 
     public String getLocation() {
@@ -62,7 +61,7 @@ public class PostingForm {
     }
 
     public void setLocation(String location) {
-        this.location = location == null ? null : location.strip();
+        this.location = location == null ? null : location.trim();
     }
 
     public String getDuration() {
@@ -70,7 +69,7 @@ public class PostingForm {
     }
 
     public void setDuration(String duration) {
-        this.duration = duration == null ? null : duration.strip();
+        this.duration = duration == null ? null : duration.trim();
     }
 
     public String getDescription() {
@@ -78,7 +77,7 @@ public class PostingForm {
     }
 
     public void setDescription(String description) {
-        this.description = description == null ? null : description.strip();
+        this.description = description == null ? null : description.trim();
     }
 
     public boolean isShowRecruiter() {

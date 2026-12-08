@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review requests - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>Student review requests</h1>
+    <p>Students can request an academic star rating and a short vouching review (up to 200 words) using your verified college email address.</p>
+
+    <section class="notice" role="status" th:if="${reviewSaved}">
+        <h2>Review submitted</h2>
+        <p>Your rating and review are now visible to the student and to hiring managers reviewing their applications.</p>
+    </section>
+
+    <section aria-labelledby="pending-heading">
+        <h2 id="pending-heading">Pending requests</h2>
+        <p th:if="${#lists.isEmpty(pendingRequests)}">No pending review requests right now.</p>
+
+        <article class="listing" th:each="req : ${pendingRequests}">
+            <h2 th:text="${req.studentName}">Student Name</h2>
+            <p class="field-help">
+                Student email: <span th:text="${req.studentEmail}">student@example.ie</span>
+                · Requested <span th:text="${#temporals.format(req.requestedAt, 'd MMM yyyy HH:mm', 'Europe/Dublin')}">Date</span> (Ireland time)
+            </p>
+            <p><a class="button" th:href="@{/lecturer/reviews/{id}(id=${req.id})}">Write review</a></p>
+        </article>
+    </section>
+
+    <section aria-labelledby="submitted-heading">
+        <h2 id="submitted-heading">Submitted reviews</h2>
+        <p th:if="${#lists.isEmpty(submittedReviews)}">You have not submitted any reviews yet.</p>
+
+        <article class="listing" th:each="rev : ${submittedReviews}">
+            <h2>
+                <span th:text="${rev.studentName}">Student Name</span>
+                - <span class="star-rating" th:text="${rev.stars + ' (' + rev.rating + '/5)'}">★★★★★ (5/5)</span>
+            </h2>
+            <p class="field-help">
+                Student email: <span th:text="${rev.studentEmail}">student@example.ie</span>
+                · Reviewed <span th:text="${#temporals.format(rev.reviewedAt, 'd MMM yyyy', 'Europe/Dublin')}">Date</span>
+            </p>
+            <p class="description" th:text="${rev.comment}">Review text</p>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

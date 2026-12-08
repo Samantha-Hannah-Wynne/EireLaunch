@@ -30,6 +30,6 @@ public class ReviewSubmissionForm {
     }
 
     public void setComment(String comment) {
-        this.comment = comment == null ? null : comment.strip();
+        this.comment = comment == null ? null : comment.trim();
     }
 }

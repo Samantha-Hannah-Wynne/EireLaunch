@@ -1,6 +1,5 @@
 package com.example.eirelaunch.model;
 
-// A safe copy for pages: it never contains the recruiter's account or password hash.
 public class InternshipView {
 
     private final Long id;
@@ -22,7 +21,7 @@ public class InternshipView {
         description = internship.getDescription();
         closed = internship.isClosed();
 
-        // Hidden identity stays out of the page data, not just out of sight with CSS.
+        // Only include recruiter contact details if they chose to make them public
         if (internship.isShowRecruiter() && internship.getRecruiter() != null) {
             recruiterName = internship.getRecruiter().getFullName();
             recruiterEmail = internship.getRecruiter().getEmail();

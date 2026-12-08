@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${internship.title + ' - ÉireLaunch'}">Internship - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <p><a th:href="@{/internships(keyword=${keyword},location=${location})}">Back to internships</a></p>
+    <h1 th:text="${internship.title}">Internship title</h1>
+    <p class="company" th:text="${internship.company}">Company name</p>
+    <p class="notice" th:if="${internship.closed}">This posting is closed.</p>
+    <dl class="facts">
+        <div>
+            <dt>Location</dt>
+            <dd th:text="${internship.location}">Location</dd>
+        </div>
+        <div>
+            <dt>Duration</dt>
+            <dd th:text="${internship.duration}">Duration</dd>
+        </div>
+    </dl>
+    <section class="listing" aria-labelledby="description-heading">
+        <h2 id="description-heading">About the role</h2>
+        <p class="description" th:text="${internship.description}">Role description</p>
+    </section>
+    <section class="listing" th:if="${internship.recruiterName != null}" aria-labelledby="recruiter-heading">
+        <h2 id="recruiter-heading">Recruiter contact</h2>
+        <p th:text="${internship.recruiterName}">Recruiter name</p>
+        <p><a th:href="${'mailto:' + internship.recruiterEmail}"
+              th:text="${internship.recruiterEmail}">Recruiter email</a></p>
+    </section>
+    <p class="field-help" th:if="${internship.recruiterName == null}">
+        The recruiter has kept their personal details private for this posting.
+    </p>
+    <section class="listing" aria-labelledby="student-apply-heading">
+        <h2 id="student-apply-heading">Apply for this internship</h2>
+        <p class="notice" role="status" th:if="${applicationSent}">Application sent. The recruiter can now see your saved profile, CV and verified professor reviews.</p>
+        <div th:if="${studentSignedIn}">
+            <p th:if="${alreadyApplied}">You have already applied. <a th:href="@{/student/applications}">View my applications</a>.</p>
+            <div th:unless="${alreadyApplied or internship.closed}">
+                <p>Apply using your saved details and CV. This recruiter will be able to see your latest profile, CV and verified professor reviews.</p>
+                <p><a th:href="@{/student/profile}">Review or update my profile and CV</a></p>
+                <form method="post" th:action="@{/student/applications/{id}(id=${internship.id})}">
+                    <button class="button" type="submit">Apply</button>
+                </form>
+            </div>
+        </div>
+        <p th:if="${!signedIn and !internship.closed}"><a th:href="@{/login}">Log in</a> with a student account to apply.</p>
+        <p th:if="${(recruiterSignedIn or lecturerSignedIn) and !internship.closed}">Applications are available to student accounts.</p>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

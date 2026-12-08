@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request blocked - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1>Request blocked</h1>
+    <p>You may not have permission to use this page, or your form may have expired.</p>
+    <p th:if="${signedIn}"><a th:href="@{/account}">Back to my account</a></p>
+    <p th:unless="${signedIn}"><a th:href="@{/login}">Log in</a></p>
+    <p><a th:href="@{/internships}">Browse internships</a></p>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

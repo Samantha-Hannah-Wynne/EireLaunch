@@ -41,7 +41,7 @@ public class ReviewController {
         } catch (IllegalArgumentException exception) {
             model.addAttribute("reviews", reviews.getMyStudentReviews());
             model.addAttribute("averageRating", reviews.getMyAverageRating());
-            model.addAttribute("lecturerEmail", lecturerEmail.strip());
+            model.addAttribute("lecturerEmail", lecturerEmail.trim());
             model.addAttribute("emailError", exception.getMessage());
             return "student/reviews";
         }

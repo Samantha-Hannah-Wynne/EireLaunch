@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.web.multipart.MultipartFile;
 
-// Keep form input separate from the account we save in the database.
 public class RegistrationForm {
 
     @NotBlank(message = "Enter your full name.")
@@ -26,7 +25,7 @@ public class RegistrationForm {
     @NotNull(message = "Choose Student, Recruiter or Lecturer / Professor.")
     private Role role;
 
-    // Recruiters do not need student details or a CV.
+    // Only required when signing up as a student
     @NotNull(message = "Complete the student details.")
     private StudentDetailsForm studentDetails = new StudentDetailsForm();
     private MultipartFile cv;
@@ -41,7 +40,7 @@ public class RegistrationForm {
     }
 
     public void setFullName(String fullName) {
-        this.fullName = fullName == null ? null : fullName.strip();
+        this.fullName = fullName == null ? null : fullName.trim();
     }
 
     public String getEmail() {
@@ -49,7 +48,7 @@ public class RegistrationForm {
     }
 
     public void setEmail(String email) {
-        this.email = email == null ? null : email.strip();
+        this.email = email == null ? null : email.trim();
     }
 
     public String getPassword() {

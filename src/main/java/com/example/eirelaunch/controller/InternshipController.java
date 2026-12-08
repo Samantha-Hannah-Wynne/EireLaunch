@@ -35,7 +35,6 @@ public class InternshipController {
         List<String> locations = internshipService.getLocations();
         validateFilters(searchKeyword, selectedLocation, locations);
 
-        // The Model carries Java data to the HTML template.
         model.addAttribute("internships",
                 internshipService.searchInternships(searchKeyword, selectedLocation));
         model.addAttribute("keyword", searchKeyword);
@@ -53,7 +52,6 @@ public class InternshipController {
         String selectedLocation = location.trim();
         validateFilters(searchKeyword, selectedLocation, internshipService.getLocations());
 
-        // Return a 404 response if the requested database record does not exist.
         InternshipView internship = internshipService.findInternshipById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
@@ -67,7 +65,7 @@ public class InternshipController {
     }
 
     private void validateFilters(String keyword, String location, List<String> locations) {
-        // Check typed URLs too, not just what the browser form allows.
+        // Validate query parameters in case someone edits the URL directly
         if (keyword.length() > 100 || location.length() > 80) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Search filters are too long.");
         }

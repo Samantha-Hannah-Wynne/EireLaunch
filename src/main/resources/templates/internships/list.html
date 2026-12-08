@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Internships - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>Internships</h1>
+    <p>Search by role or company, or choose a location.</p>
+
+    <form class="filters" method="get" th:action="@{/internships}">
+        <div class="filter-field">
+            <label for="keyword">Role or company</label>
+            <input id="keyword" name="keyword" type="search" maxlength="100"
+                   placeholder="e.g. software" th:value="${keyword}">
+        </div>
+        <div class="filter-field">
+            <label for="location">Location</label>
+            <select id="location" name="location">
+                <option value="">All locations</option>
+                <option th:each="place : ${locations}" th:value="${place}" th:text="${place}"
+                        th:selected="${#strings.equalsIgnoreCase(location, place)}">Location</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button class="button" type="submit">Search</button>
+            <a class="button secondary-button" th:href="@{/internships}">Clear filters</a>
+        </div>
+    </form>
+
+    <p class="result-count">Results: <strong th:text="${#lists.size(internships)}">0</strong></p>
+    <p class="notice" th:if="${#lists.isEmpty(internships)}">
+        No internships found. Try a different search or clear the filters.
+    </p>
+
+    <article class="listing" th:each="internship : ${internships}">
+        <h2>
+            <a th:href="@{/internships/{id}(id=${internship.id},keyword=${keyword},location=${location})}"
+               th:text="${internship.title}">Internship title</a>
+        </h2>
+        <p class="company" th:text="${internship.company}">Company name</p>
+        <dl class="facts">
+            <div>
+                <dt>Location</dt>
+                <dd th:text="${internship.location}">Location</dd>
+            </div>
+            <div>
+                <dt>Duration</dt>
+                <dd th:text="${internship.duration}">Duration</dd>
+            </div>
+        </dl>
+    </article>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an account - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/register.js}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <div class="auth-card auth-card-wide">
+    <h1>Create an account</h1>
+
+    <section class="notice" role="status" th:if="${registrationSuccess}">
+        <h2>Account created</h2>
+        <p>Your account has been saved. You can now <a th:href="@{/login}">log in</a>.</p>
+    </section>
+
+    <form class="registration-form" method="post" enctype="multipart/form-data" th:action="@{/register}"
+          th:object="${registrationForm}">
+        <p class="field-error" role="alert" th:if="${#fields.hasAnyErrors()}">
+            Please check the marked fields, enter your password again and reselect your CV if needed.
+        </p>
+
+        <div class="form-field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" th:field="*{fullName}" autocomplete="name"
+                   maxlength="100" required aria-describedby="name-error"
+                   th:attr="aria-invalid=${#fields.hasErrors('fullName')}">
+            <div id="name-error">
+                <p class="field-error" th:errors="*{fullName}"></p>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" th:field="*{email}" autocomplete="email"
+                   maxlength="254" required aria-describedby="email-error"
+                   th:attr="aria-invalid=${#fields.hasErrors('email')}">
+            <div id="email-error">
+                <p class="field-error" th:errors="*{email}"></p>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password"
+                   minlength="12" maxlength="72" required
+                   aria-describedby="password-help password-error"
+                   th:attr="aria-invalid=${#fields.hasErrors('password')}">
+            <p id="password-help" class="field-help">Use at least 12 characters.</p>
+            <div id="password-error">
+                <p class="field-error" th:errors="*{password}"></p>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label for="role">Account type</label>
+            <select id="role" th:field="*{role}" required aria-describedby="lecturer-help role-error"
+                    th:attr="aria-invalid=${#fields.hasErrors('role')}">
+                <option value="">Choose account type</option>
+                <option value="STUDENT">Student</option>
+                <option value="RECRUITER">Recruiter</option>
+                <option value="LECTURER">Lecturer / Professor</option>
+            </select>
+            <p id="lecturer-help" class="field-help" hidden>
+                Lecturers must sign up using an official college or university email address (for example @tcd.ie, @ucd.ie, @tudublin.ie, @ncirl.ie or .edu) to verify their account.
+            </p>
+            <div id="role-error">
+                <p class="field-error" th:errors="*{role}"></p>
+            </div>
+        </div>
+
+        <fieldset id="student-details">
+            <legend>Student details</legend>
+            <p class="field-help">Required for student accounts. Save these once to apply without filling them in each time.</p>
+            <div class="form-field">
+                <label for="studentPhone">Phone number</label>
+                <input id="studentPhone" type="tel" th:field="*{studentDetails.phone}"
+                       autocomplete="tel" maxlength="30" data-student-required aria-describedby="student-phone-error">
+                <div id="student-phone-error"><p class="field-error" th:errors="*{studentDetails.phone}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="studentLocation">City / county</label>
+                <input id="studentLocation" type="text" th:field="*{studentDetails.location}"
+                       maxlength="80" data-student-required aria-describedby="student-location-error">
+                <div id="student-location-error"><p class="field-error" th:errors="*{studentDetails.location}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="studentCollege">College / university</label>
+                <input id="studentCollege" type="text" th:field="*{studentDetails.college}"
+                       maxlength="120" data-student-required aria-describedby="student-college-error">
+                <div id="student-college-error"><p class="field-error" th:errors="*{studentDetails.college}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="studentCourse">Course</label>
+                <input id="studentCourse" type="text" th:field="*{studentDetails.course}"
+                       maxlength="120" data-student-required aria-describedby="student-course-error">
+                <div id="student-course-error"><p class="field-error" th:errors="*{studentDetails.course}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="studentYear">Expected graduation year</label>
+                <input id="studentYear" type="number" th:field="*{studentDetails.graduationYear}"
+                       min="2000" max="2100" data-student-required aria-describedby="student-year-error">
+                <div id="student-year-error"><p class="field-error" th:errors="*{studentDetails.graduationYear}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="studentLinkedIn">LinkedIn URL (optional)</label>
+                <input id="studentLinkedIn" type="url" th:field="*{studentDetails.linkedInUrl}"
+                       maxlength="500" placeholder="https://www.linkedin.com/in/your-name" aria-describedby="student-linkedin-error">
+                <div id="student-linkedin-error"><p class="field-error" th:errors="*{studentDetails.linkedInUrl}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="studentPortfolio">Portfolio URL (optional)</label>
+                <input id="studentPortfolio" type="url" th:field="*{studentDetails.portfolioUrl}"
+                       maxlength="500" placeholder="https://example.com" aria-describedby="student-portfolio-error">
+                <div id="student-portfolio-error"><p class="field-error" th:errors="*{studentDetails.portfolioUrl}"></p></div>
+            </div>
+            <div class="form-field">
+                <label for="cv">CV (PDF, maximum 2 MB)</label>
+                <input id="cv" name="cv" type="file" accept=".pdf,application/pdf" data-student-required
+                       aria-describedby="cv-help cv-error">
+                <p id="cv-help" class="field-help">Your CV is private. Recruiters can see it only after you apply to their posting.</p>
+                <div id="cv-error"><p class="field-error" th:errors="*{cv}"></p></div>
+            </div>
+            <p class="field-help">You can edit these details or replace your CV later. Recruiters you apply to will see your latest saved profile and CV.</p>
+        </fieldset>
+        <button class="button" type="submit">Create account</button>
+    </form>
+    <p class="auth-footer">Already have an account? <a th:href="@{/login}">Log in</a>.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

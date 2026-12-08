@@ -30,7 +30,7 @@ public class CvController {
     }
 
     private ResponseEntity<byte[]> download(byte[] content) {
-        // Use a fixed download name, never a path or filename supplied by an upload.
+        // Force download as cv.pdf instead of opening inline
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
                 .header("Content-Disposition", "attachment; filename=\"cv.pdf\"")

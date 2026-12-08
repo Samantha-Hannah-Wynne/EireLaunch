@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ÉireLaunch - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <section class="hero-banner">
+        <h1>Find internships across Ireland</h1>
+        <p>Browse verified roles, apply in one click with your saved CV, and share lecturer ratings.</p>
+        <div class="actions">
+            <a class="button" th:href="@{/internships}">Browse internships</a>
+            <a th:if="${!signedIn}" class="button secondary-button" th:href="@{/register}">Create account</a>
+        </div>
+    </section>
+
+    <section class="home-grid" aria-label="How ÉireLaunch works">
+        <article class="listing">
+            <span class="role-tag">Students</span>
+            <h2>Apply in one click</h2>
+            <p>Save your profile and PDF CV once, then apply to open roles in seconds.</p>
+        </article>
+
+        <article class="listing">
+            <span class="role-tag">Lecturers</span>
+            <h2>Vouch for students</h2>
+            <p>Verify with a college email to add star ratings and short academic reviews.</p>
+        </article>
+
+        <article class="listing">
+            <span class="role-tag">Recruiters</span>
+            <h2>Hire with confidence</h2>
+            <p>Post Irish internships and review applicants alongside professor feedback.</p>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

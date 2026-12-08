@@ -28,7 +28,7 @@ public class AccountService implements UserDetailsService {
 
     private static final Logger log = LoggerFactory.getLogger(AccountService.class);
 
-    // Recognised Irish university and college domains for lecturer verification.
+    // Irish university and college email domains allowed for lecturer accounts
     private static final List<String> IRISH_COLLEGE_DOMAINS = List.of(
             "tcd.ie", "ucd.ie", "ucc.ie", "universityofgalway.ie", "nuigalway.ie",
             "dcu.ie", "ul.ie", "mu.ie", "nuim.ie", "tudublin.ie", "mtu.ie",
@@ -65,7 +65,7 @@ public class AccountService implements UserDetailsService {
             cv = cvService.validateAndRead(form.getCv());
         }
 
-        // Only the hash goes into AppUser, never the original password.
+        // Hash the password with BCrypt before saving
         AppUser savedUser = userRepository.save(new AppUser(
                 form.getFullName(),
                 form.getEmail(),
@@ -93,12 +93,11 @@ public class AccountService implements UserDetailsService {
             throw new AccessDeniedException("Sign in to use your account.");
         }
 
-        // Use the signed-in identity, not an account ID supplied by the browser.
         return userRepository.findByEmailIgnoreCase(authentication.getName())
                 .orElseThrow(() -> new AccessDeniedException("Account not found."));
     }
 
-    // Spring Security calls this method automatically when someone submits the login form.
+    // Called by Spring Security during login
     @Override
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) {
@@ -111,7 +110,6 @@ public class AccountService implements UserDetailsService {
                 .build();
     }
 
-    // Check that a lecturer email belongs to a recognised Irish college, .edu or .ac.uk domain.
     private boolean isCollegeEmail(String email) {
         int atIndex = email == null ? -1 : email.lastIndexOf('@');
         if (atIndex < 0 || atIndex == email.length() - 1) {

@@ -2,7 +2,6 @@ package com.example.eirelaunch.model;
 
 import java.time.Instant;
 
-// Only students and the owning recruiter receive these application details.
 public class JobApplicationView {
 
     private final Long id;

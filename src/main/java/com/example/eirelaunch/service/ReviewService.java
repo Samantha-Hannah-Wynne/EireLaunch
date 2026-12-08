@@ -41,7 +41,7 @@ public class ReviewService {
 
     public void requestReview(String lecturerEmail) {
         AppUser student = currentUser(Role.STUDENT);
-        String cleanedEmail = lecturerEmail == null ? "" : lecturerEmail.strip();
+        String cleanedEmail = lecturerEmail == null ? "" : lecturerEmail.trim();
         if (cleanedEmail.isEmpty()) {
             throw new IllegalArgumentException("Enter your lecturer's college email address.");
         }
@@ -90,7 +90,7 @@ public class ReviewService {
         ProfessorReview review = reviewRepository.findById(reviewId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Review request not found."));
 
-        if (!review.lecturerId().equals(lecturer.getId())) {
+        if (!review.getLecturer().getId().equals(lecturer.getId())) {
             throw new AccessDeniedException("You can only respond to review requests sent to your account.");
         }
         if (review.isCompleted()) {
@@ -102,7 +102,7 @@ public class ReviewService {
     @Transactional(readOnly = true)
     public StudentProfile getStudentProfileForRequest(Long reviewId) {
         ProfessorReview review = getOwnedPendingRequest(reviewId);
-        return profileRepository.findById(review.studentId()).orElse(null);
+        return profileRepository.findById(review.getStudent().getId()).orElse(null);
     }
 
     public void submitReview(Long reviewId, ReviewSubmissionForm form) {
@@ -114,7 +114,7 @@ public class ReviewService {
 
         review.complete(form.getRating(), form.getComment());
         reviewRepository.save(review);
-        log.info("Lecturer {} submitted {}-star review {}", review.lecturerId(), form.getRating(), reviewId);
+        log.info("Lecturer {} submitted {}-star review {}", review.getLecturer().getId(), form.getRating(), reviewId);
     }
 
     @Transactional(readOnly = true)

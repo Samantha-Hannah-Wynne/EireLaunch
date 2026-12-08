@@ -56,6 +56,6 @@ public class StudentDetailsForm {
     public void setPortfolioUrl(String portfolioUrl) { this.portfolioUrl = trim(portfolioUrl); }
 
     private String trim(String value) {
-        return value == null ? null : value.strip();
+        return value == null ? null : value.trim();
     }
 }

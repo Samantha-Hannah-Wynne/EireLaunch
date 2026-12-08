@@ -7,10 +7,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-// Spring provides methods such as findAll(), findById() and save().
 public interface InternshipRepository extends JpaRepository<Internship, Long> {
 
-    // A blank filter means show all; otherwise both filters must match.
+    // Using locate() instead of LIKE so % and _ in titles are treated as normal characters
     @Query("""
             select i from Internship i
             where i.closed = false

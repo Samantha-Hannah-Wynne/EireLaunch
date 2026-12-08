@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>My profile and CV</h1>
+    <p>Recruiters you have applied to see your latest saved details and CV. Updating them here also updates what those recruiters can see.</p>
+    <p class="notice" role="status" th:if="${profileSaved}">Your profile and CV have been saved.</p>
+    <form class="registration-form" method="post" enctype="multipart/form-data"
+          th:action="@{/student/profile}" th:object="${profileForm}">
+        <div class="notice" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <p>Please check the fields below. Reselect your PDF if you were replacing it.</p>
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        </div>
+        <div class="form-field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" th:field="*{fullName}" autocomplete="name"
+                   maxlength="100" required aria-describedby="profile-name-error">
+            <div id="profile-name-error"><p class="field-error" th:errors="*{fullName}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="contactEmail">Contact email</label>
+            <input id="contactEmail" type="email" th:field="*{contactEmail}" autocomplete="email"
+                   maxlength="254" required aria-describedby="contact-help contact-error">
+            <p id="contact-help" class="field-help">Recruiters use this address. Changing it does not change your login email.</p>
+            <div id="contact-error"><p class="field-error" th:errors="*{contactEmail}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" th:field="*{phone}" autocomplete="tel"
+                   maxlength="30" required aria-describedby="phone-error">
+            <div id="phone-error"><p class="field-error" th:errors="*{phone}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="location">City / county</label>
+            <input id="location" type="text" th:field="*{location}" maxlength="80" required aria-describedby="location-error">
+            <div id="location-error"><p class="field-error" th:errors="*{location}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="college">College / university</label>
+            <input id="college" type="text" th:field="*{college}" maxlength="120" required aria-describedby="college-error">
+            <div id="college-error"><p class="field-error" th:errors="*{college}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="course">Course</label>
+            <input id="course" type="text" th:field="*{course}" maxlength="120" required aria-describedby="course-error">
+            <div id="course-error"><p class="field-error" th:errors="*{course}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="graduationYear">Expected graduation year</label>
+            <input id="graduationYear" type="number" th:field="*{graduationYear}" min="2000" max="2100"
+                   required aria-describedby="year-error">
+            <div id="year-error"><p class="field-error" th:errors="*{graduationYear}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="linkedInUrl">LinkedIn URL (optional)</label>
+            <input id="linkedInUrl" type="url" th:field="*{linkedInUrl}" maxlength="500"
+                   placeholder="https://www.linkedin.com/in/your-name" aria-describedby="linkedin-error">
+            <div id="linkedin-error"><p class="field-error" th:errors="*{linkedInUrl}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="portfolioUrl">Portfolio URL (optional)</label>
+            <input id="portfolioUrl" type="url" th:field="*{portfolioUrl}" maxlength="500"
+                   placeholder="https://example.com" aria-describedby="portfolio-error">
+            <div id="portfolio-error"><p class="field-error" th:errors="*{portfolioUrl}"></p></div>
+        </div>
+        <div class="form-field">
+            <p th:if="${hasCv}"><a th:href="@{/student/profile/cv}">Download my current CV</a></p>
+            <label for="cv" th:text="${hasCv ? 'Replace CV (PDF, maximum 2 MB)' : 'Upload CV (PDF, maximum 2 MB)'}">CV</label>
+            <input id="cv" name="cv" type="file" accept=".pdf,application/pdf" th:required="${!hasCv}"
+                   aria-describedby="cv-help cv-error">
+            <p id="cv-help" class="field-help">Leave this empty to keep your current CV. A replacement is saved only when you press Save profile.</p>
+            <div id="cv-error"><p class="field-error" th:errors="*{cv}"></p></div>
+        </div>
+        <button class="button" type="submit">Save profile</button>
+    </form>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

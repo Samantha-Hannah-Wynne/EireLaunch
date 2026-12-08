@@ -12,6 +12,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        // Public pages vs routes restricted to each account role
         http.authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/internships/**", "/css/**", "/login",
                                 "/js/**", "/error", "/favicon.ico").permitAll()
@@ -25,7 +26,7 @@ public class SecurityConfig {
                         .defaultSuccessUrl("/account", true)
                         .failureUrl("/login?error")
                         .permitAll())
-                // Logout changes the session, so it uses a CSRF-protected POST.
+                // Clear the session and cookie on logout
                 .logout(logout -> logout.logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")

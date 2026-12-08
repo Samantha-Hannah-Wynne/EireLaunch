@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
+// Supplies shared navbar attributes on every page and handles custom error pages
 @ControllerAdvice
 public class WebAdvice {
 

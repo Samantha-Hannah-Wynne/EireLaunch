@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete posting - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>Delete posting</h1>
+    <p>Delete <strong th:text="${posting.title}">this posting</strong> at
+        <span th:text="${posting.company}">this company</span>?</p>
+    <p>This removes the posting from the database and cannot be undone. You can close it instead if you want to keep it.</p>
+    <p class="notice" th:if="${hasApplications}">This posting has applications and cannot be deleted. Close it from My postings instead.</p>
+    <form th:unless="${hasApplications}" class="actions" method="post" th:action="@{/recruiter/postings/{id}/delete(id=${posting.id})}">
+        <button class="button danger-button" type="submit">Delete posting</button>
+        <a th:href="@{/recruiter/postings}">Cancel</a>
+    </form>
+    <p th:if="${hasApplications}"><a th:href="@{/recruiter/postings}">Back to my postings</a></p>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

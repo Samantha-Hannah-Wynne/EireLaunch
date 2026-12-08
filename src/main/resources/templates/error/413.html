@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload too large - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1>Upload too large</h1>
+    <p role="alert">Your CV must be a PDF no larger than 2 MB. Choose a smaller file and submit the form again.</p>
+    <p th:if="${studentSignedIn}">Your existing saved CV has not been replaced. <a th:href="@{/student/profile}">Back to my profile</a>.</p>
+    <p th:unless="${signedIn}"><a th:href="@{/register}">Back to registration</a></p>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Applicants - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <p><a th:href="@{/recruiter/postings}">Back to my postings</a></p>
+    <h1>Applicants</h1>
+    <h2 th:text="${posting.title}">Internship</h2>
+    <p>Only students who applied to this posting appear here. Their details and CV reflect their latest saved updates.</p>
+    <p th:if="${#lists.isEmpty(applications)}">No applications yet.</p>
+    <article class="listing" th:each="entry : ${applications}">
+        <h2><a th:href="@{/recruiter/applications/{id}(id=${entry.id})}" th:text="${entry.studentName}">Student</a></h2>
+        <p th:if="${entry.averageRating != null}">
+            Academic rating:
+            <span class="star-rating" th:text="${'★ ' + entry.averageRating + ' / 5'}">★ 4.5 / 5</span>
+            <span th:text="${'(' + entry.reviewCount + (entry.reviewCount == 1 ? ' professor review)' : ' professor reviews)')}">(2 professor reviews)</span>
+        </p>
+        <p class="field-help" th:if="${entry.averageRating == null}">Academic rating: No professor reviews yet.</p>
+        <p>Applied: <span th:text="${#temporals.format(entry.appliedAt, 'd MMM yyyy HH:mm', 'Europe/Dublin')}">Date</span> (Ireland time)</p>
+        <a th:href="@{/recruiter/applications/{id}(id=${entry.id})}">View application, academic reviews and CV</a>
+    </article>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

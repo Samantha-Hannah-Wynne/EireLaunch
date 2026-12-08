@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Action not completed - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1>Action not completed</h1>
+    <p role="alert" th:text="${actionMessage}">Please check your details and try again.</p>
+    <p th:if="${studentSignedIn}"><a th:href="@{/student/profile}">My profile and CV</a> · <a th:href="@{/student/applications}">My applications</a></p>
+    <p th:if="${recruiterSignedIn}"><a th:href="@{/recruiter/postings}">Back to my postings</a></p>
+    <p><a th:href="@{/internships}">Browse internships</a></p>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

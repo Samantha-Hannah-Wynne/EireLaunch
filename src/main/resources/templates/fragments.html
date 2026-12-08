@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Shared navbar and footer fragments -->
+<header class="site-header" th:fragment="siteHeader">
+    <div class="container header-content">
+        <a class="site-name" th:href="@{/}">ÉireLaunch</a>
+        <nav aria-label="Main navigation">
+            <a th:href="@{/}" th:attr="aria-current=${currentPath == '/' ? 'page' : null}">Home</a>
+            <a th:href="@{/internships}"
+               th:attr="aria-current=${currentPath == '/internships' ? 'page' : null}">Internships</a>
+            <a th:if="${!signedIn}" th:href="@{/login}"
+               th:attr="aria-current=${currentPath == '/login' ? 'page' : null}">Log in</a>
+            <a th:if="${!signedIn}" class="nav-cta" th:href="@{/register}"
+               th:attr="aria-current=${currentPath == '/register' ? 'page' : null}">Create account</a>
+            <a th:if="${signedIn}" th:href="@{/account}"
+               th:attr="aria-current=${currentPath == '/account' ? 'page' : null}">My account</a>
+            <a th:if="${recruiterSignedIn}" th:href="@{/recruiter/postings}"
+               th:attr="aria-current=${currentPath == '/recruiter/postings' ? 'page' : null}">My postings</a>
+            <a th:if="${studentSignedIn}" th:href="@{/student/profile}"
+               th:attr="aria-current=${currentPath == '/student/profile' ? 'page' : null}">My profile</a>
+            <a th:if="${studentSignedIn}" th:href="@{/student/applications}"
+               th:attr="aria-current=${currentPath == '/student/applications' ? 'page' : null}">My applications</a>
+            <a th:if="${studentSignedIn}" th:href="@{/student/reviews}"
+               th:attr="aria-current=${currentPath == '/student/reviews' ? 'page' : null}">Professor reviews</a>
+            <a th:if="${lecturerSignedIn}" th:href="@{/lecturer/reviews}"
+               th:attr="aria-current=${currentPath == '/lecturer/reviews' ? 'page' : null}">Review requests</a>
+            <form th:if="${signedIn}" class="logout-form" method="post" th:action="@{/logout}">
+                <button class="nav-button" type="submit">Log out</button>
+            </form>
+        </nav>
+    </div>
+</header>
+<footer class="site-footer" th:fragment="siteFooter">
+    <div class="container">
+        ÉireLaunch – Connecting students with internship opportunities in Ireland.
+    </div>
+</footer>
+</body>
+</html>

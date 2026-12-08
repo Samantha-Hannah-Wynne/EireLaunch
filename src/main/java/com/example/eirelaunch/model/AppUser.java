@@ -23,11 +23,9 @@ public class AppUser {
     @Column(nullable = false, unique = true, length = 254)
     private String email;
 
-    // Store an encoded password here, never the password typed into a form.
     @Column(nullable = false, length = 255)
     private String passwordHash;
 
-    // Save the role name, not a number that could change if we reorder the enum.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Role role;
@@ -37,7 +35,7 @@ public class AppUser {
 
     public AppUser(String fullName, String email, String passwordHash, Role role) {
         this.fullName = fullName.trim();
-        // Keep email addresses consistent so different capitals cannot create duplicates.
+        // Store emails in lowercase so login and duplicate checks are case-insensitive
         this.email = email.trim().toLowerCase();
         this.passwordHash = passwordHash;
         this.role = role;

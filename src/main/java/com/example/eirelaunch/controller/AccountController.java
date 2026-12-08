@@ -1,12 +1,14 @@
 package com.example.eirelaunch.controller;
 
 import com.example.eirelaunch.form.RegistrationForm;
+import com.example.eirelaunch.form.StudentDetailsForm;
 import com.example.eirelaunch.form.StudentProfileForm;
 import com.example.eirelaunch.model.AppUser;
 import com.example.eirelaunch.model.Role;
 import com.example.eirelaunch.service.AccountService;
 import com.example.eirelaunch.service.ReviewService;
 import com.example.eirelaunch.service.StudentProfileService;
+import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Valid;
 import jakarta.validation.Validator;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -53,9 +55,9 @@ public class AccountController {
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute("registrationForm") RegistrationForm form,
                            BindingResult bindingResult, RedirectAttributes redirectAttributes) {
-        // Only validate these extra fields when the chosen account is a student.
+        // Validate student profile fields only when signing up as a student
         if (form.getRole() == Role.STUDENT && form.getStudentDetails() != null) {
-            for (var error : validator.validate(form.getStudentDetails())) {
+            for (ConstraintViolation<StudentDetailsForm> error : validator.validate(form.getStudentDetails())) {
                 bindingResult.rejectValue("studentDetails." + error.getPropertyPath(),
                         "student.invalid", error.getMessage());
             }
@@ -79,7 +81,6 @@ public class AccountController {
     @GetMapping("/account")
     public String account(Model model) {
         AppUser user = accountService.getSignedInUser();
-        // Pass only the account details this page needs, not the password hash.
         model.addAttribute("fullName", user.getFullName());
         model.addAttribute("email", user.getEmail());
         model.addAttribute("accountRole", user.getRole());

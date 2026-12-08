@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My postings - ÉireLaunch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <h1>My postings</h1>
+    <p>Only internships belonging to your recruiter account appear here.</p>
+    <p><a class="button" th:href="@{/recruiter/postings/new}">Create posting</a></p>
+    <p class="notice" role="status" th:if="${postingMessage}" th:text="${postingMessage}">Posting saved.</p>
+    <p th:if="${#lists.isEmpty(postings)}">You have not created any postings yet.</p>
+    <article class="listing" th:each="posting : ${postings}">
+        <h2><a th:href="@{/internships/{id}(id=${posting.id})}" th:text="${posting.title}">Title</a></h2>
+        <p class="company" th:text="${posting.company}">Company</p>
+        <p th:text="${posting.location + ' - ' + posting.duration}">Location and duration</p>
+        <p>Status: <strong th:text="${posting.closed ? 'Closed' : 'Open'}">Open</strong></p>
+        <p class="field-help" th:text="${posting.recruiterName == null ?
+            'Your name and email are private on this posting.' : 'Your name and email are public on this posting.'}"></p>
+        <div class="actions">
+            <a th:href="@{/recruiter/postings/{id}/applicants(id=${posting.id})}">Applicants</a>
+            <a th:href="@{/recruiter/postings/{id}/edit(id=${posting.id})}">Edit</a>
+            <form class="action-form" th:unless="${posting.closed}" method="post"
+                  th:action="@{/recruiter/postings/{id}/close(id=${posting.id})}">
+                <button class="button secondary-button" type="submit">Close</button>
+            </form>
+            <form class="action-form" th:if="${posting.closed}" method="post"
+                  th:action="@{/recruiter/postings/{id}/reopen(id=${posting.id})}">
+                <button class="button secondary-button" type="submit">Reopen</button>
+            </form>
+            <a class="danger-link" th:href="@{/recruiter/postings/{id}/delete(id=${posting.id})}">Delete</a>
+        </div>
+    </article>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>

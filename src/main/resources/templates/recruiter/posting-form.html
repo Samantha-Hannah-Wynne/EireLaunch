@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editing ? 'Edit posting - ÉireLaunch' : 'Create posting - ÉireLaunch'}">Posting</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="container">
+    <p><a th:href="@{/recruiter/postings}">Back to my postings</a></p>
+    <h1 th:text="${editing ? 'Edit posting' : 'Create posting'}">Posting</h1>
+    <form class="registration-form posting-form" method="post" th:object="${postingForm}"
+          th:action="${editing} ? @{/recruiter/postings/{id}/edit(id=${postingId})} : @{/recruiter/postings}">
+        <div class="notice" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <p>Please check the form before saving.</p>
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}">Error</p>
+        </div>
+        <div class="form-field">
+            <label for="title">Internship title</label>
+            <input id="title" type="text" th:field="*{title}" maxlength="120" required
+                   aria-describedby="title-error" th:attr="aria-invalid=${#fields.hasErrors('title')}">
+            <div id="title-error"><p class="field-error" th:errors="*{title}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="company">Company name</label>
+            <input id="company" type="text" th:field="*{company}" maxlength="120" required
+                   aria-describedby="company-help company-error" th:attr="aria-invalid=${#fields.hasErrors('company')}">
+            <p id="company-help" class="field-help">The company name is always visible to students.</p>
+            <div id="company-error"><p class="field-error" th:errors="*{company}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="location">Location</label>
+            <input id="location" type="text" th:field="*{location}" maxlength="80" required
+                   aria-describedby="location-error" th:attr="aria-invalid=${#fields.hasErrors('location')}">
+            <div id="location-error"><p class="field-error" th:errors="*{location}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="duration">Duration</label>
+            <input id="duration" type="text" th:field="*{duration}" maxlength="40"
+                   placeholder="e.g. 12 weeks" required aria-describedby="duration-error"
+                   th:attr="aria-invalid=${#fields.hasErrors('duration')}">
+            <div id="duration-error"><p class="field-error" th:errors="*{duration}"></p></div>
+        </div>
+        <div class="form-field">
+            <label for="description">Role description</label>
+            <textarea id="description" th:field="*{description}" rows="6" maxlength="2000" required
+                      aria-describedby="description-error" th:attr="aria-invalid=${#fields.hasErrors('description')}"></textarea>
+            <div id="description-error"><p class="field-error" th:errors="*{description}"></p></div>
+        </div>
+        <div class="form-field">
+            <label class="checkbox-label" for="showRecruiter">
+                <input id="showRecruiter" type="checkbox" th:field="*{showRecruiter}">
+                <span>Show my name and email on this posting</span>
+            </label>
+            <p class="field-help">Leave this unchecked to keep your personal identity private. It only affects this posting.</p>
+            <p class="field-error" th:errors="*{showRecruiter}"></p>
+        </div>
+        <button class="button" type="submit" th:text="${editing ? 'Save changes' : 'Create posting'}">Save</button>
+    </form>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
+</html>
